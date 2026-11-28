@@ -53,6 +53,12 @@ curl --fail http://localhost:5000/services
 
 If Windows reports an error such as `open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified`, open Docker Desktop, wait for the engine to finish starting, and retry. The host port is the first `5000`; the container port is the second `5000`.
 
+## Filter validation rules (`APP-03`)
+
+- `category` and `search` query parameters on `/services` have a maximum length of **50 characters**.
+- Values exceeding **50 characters** return **HTTP 400** with a JSON object containing an `"error"` field.
+- Whitespace-only values (such as spaces or tabs) are ignored as unset filters, while leading/trailing whitespace on non-empty values is trimmed and matched case-insensitively.
+
 ## Baseline delivery configuration
 
 The starter already contains a root-level `Dockerfile`, `.dockerignore`, and working `.github/workflows/ci.yml` and `.github/workflows/cd.yml` files. Students should inspect and explain these files. Do not recreate them merely to manufacture a commit. Select `CI-01`, `DOC-01`, or another task from the catalog if you need a delivery-focused contribution.
