@@ -25,11 +25,23 @@ def services():
     records = load_services()
     category = request.args.get("category")
     search = request.args.get("search")
+    sort = request.args.get("sort")
+
     if category:
         records = [r for r in records if r["category"].lower() == category.lower()]
     if search:
         query = search.lower()
         records = [r for r in records if query in r["id"].lower() or query in r["name"].lower()]
+
+    if sort is not None:
+        if sort not in ("name", "-name"):
+            return jsonify({"error": "unsupported sort value"}), 400
+        records = sorted(
+            records,
+            key=lambda record: record["name"].lower(),
+            reverse=sort == "-name",
+        )
+
     return jsonify(records)
 
 
