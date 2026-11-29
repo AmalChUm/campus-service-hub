@@ -43,7 +43,31 @@ def test_name_search(client):
     response = client.get("/services?search=library")
     assert response.status_code == 200
     assert [item["id"] for item in response.get_json()] == ["library"]
+    
+    
+def test_sort(client):
+    response = client.get("/services?sort=id")
+    assert response.status_code == 200
+    assert response.get_json() == sorted(response.get_json(), key=lambda r: r["id"])
+    
+    
+def test_reverse_sort(client):
+    response = client.get("/services?sort=-name")
+    assert response.status_code == 200
+    assert response.get_json() == sorted(response.get_json(), key=lambda r: r["name"], reverse=True)
+    
+    
+def test_unsupported_sort(client):
+    response = client.get("/services?sort=unsupported")
+    assert response.status_code == 400
+    assert response.get_json()["error"]
+    
 
+def test_category_filter_and_reverse_sort(client):
+    response = client.get("/services?category=academic&sort=-name")
+    assert response.status_code == 200
+    assert response.get_json() == sorted(response.get_json(), key=lambda r: r["name"], reverse=True)
+    
 
 def test_service_count(client):
     response = client.get("/services/count")
