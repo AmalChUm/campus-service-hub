@@ -28,10 +28,10 @@ Create an issue in your own fork titled with the task ID, or record the selected
 
 **Acceptance criteria:**
 
-- An existing service returns HTTP 200 and JSON with `id`, `name`, and `hours`.
-- An unknown service returns HTTP 404 with the repository’s normal JSON error shape.
-- Add tests for one valid service and one unknown service.
-- Existing endpoints and tests continue to pass.
+- An existing service returns HTTP 200 and JSON with `id`, `name`, and `hours`.  // Check
+- An unknown service returns HTTP 404 with the repository’s normal JSON error shape. // Check
+- Add tests for one valid service and one unknown service. // Check
+- Existing endpoints and tests continue to pass. // Check
 
 **Likely files:** `app.py`, `tests/test_services.py`.
 
