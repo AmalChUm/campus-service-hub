@@ -22,14 +22,45 @@ def health():
 
 @app.get("/services")
 def services():
+     # Load all service records from the JSON file
     records = load_services()
+
+    #  Get query parameters, if any, to filter the records
     category = request.args.get("category")
     search = request.args.get("search")
+    sort = request.args.get("sort") 
+
+    
+
+    # filter services by category
     if category:
         records = [r for r in records if r["category"].lower() == category.lower()]
+   
+   # Search services by ID or name
     if search:
         query = search.lower()
         records = [r for r in records if query in r["id"].lower() or query in r["name"].lower()]
+    
+    # Define supported sorting fields and directions
+    allowed_sort_options = ( "name", "-name")
+    # Apply sorting only when a sort parameter is provided
+    if sort:
+        # Reject unsupported sorting options
+        if sort not in allowed_sort_options:
+            return jsonify({"error": "Invalid sort parameter"}), 400
+
+       # Remove the "-" sign to identify the field being sorted
+        sort_field = sort.lstrip("-")
+         # Check if sorting should be in descending order (Z to A)
+        descending_order = sort.startswith("-")
+
+        # Sort the records alphabetically without considering letter case
+         # Use sorted() to create a new list without modifying the original data
+        records = sorted(
+            records,
+            key=lambda service: str(service.get(sort_field, "")).casefold(),
+            reverse=descending_order
+        )
     return jsonify(records)
 
 
