@@ -63,16 +63,41 @@ def test_services_without_sort(client):
 
 
 @pytest.mark.parametrize("sort, reverse", [
-    ("name", False),   # Sort A-Z
-    ("-name", True),   # Sort Z-A
+    ("name", False),   # Test ascending alphabetical order (A-Z)
+    ("-name", True),   # Test descending alphabetical order (Z-A)
 ])
 def test_services_sorting(client, sort, reverse):
-    # Check that services are sorted in the requested direction
+
+    # Get the original list of services before sorting
+    original_response = client.get("/services")
+
+    # Make sure the original request was successful
+    assert original_response.status_code == 200
+
+    original = original_response.get_json()
+
+    # Request the services using the selected sorting option
     response = client.get(f"/services?sort={sort}")
+
+    # Make sure the sorting request was successful
     assert response.status_code == 200
 
-    names = [s["name"].casefold() for s in response.get_json()]
+    services = response.get_json()
+
+    # Extract service names and convert them to lowercase
+    # This allows sorting to be checked regardless of capitalization
+    names = [s["name"].casefold() for s in services]
+
+    # Verify that the services are in the requested alphabetical order
     assert names == sorted(names, reverse=reverse)
+
+    # Extract the IDs from the original and sorted service lists
+    # Sorting should rearrange services, not remove or duplicate them
+    original_ids = sorted(s["id"] for s in original)
+    sorted_ids = sorted(s["id"] for s in services)
+
+    # Verify that both lists contain exactly the same service IDs
+    assert sorted_ids == original_ids
 
 
 def test_services_invalid_sort(client):
