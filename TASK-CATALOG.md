@@ -20,6 +20,8 @@ Create an issue in your own fork titled with the task ID, or record the selected
 
 **Likely files:** `app.py`, `tests/test_services.py`.
 
+=====================================================
+
 ### APP-02 — Service-hours endpoint
 
 **Goal:** Add `GET /services/<service_id>/hours`.
@@ -32,6 +34,8 @@ Create an issue in your own fork titled with the task ID, or record the selected
 - Existing endpoints and tests continue to pass.
 
 **Likely files:** `app.py`, `tests/test_services.py`.
+
+=====================================================
 
 ### APP-03 — Input validation for search and category
 
