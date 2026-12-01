@@ -104,18 +104,159 @@ The diff must be non-empty and must implement the selected task. A branch with n
 11. Inspect the PR Checks tab. Use Maizey only with redacted, non-sensitive workflow information, and record the interaction in the experiment log.
 12. Use Maizey to summarize any review feedback, decide what to accept, verify changes locally, update the same branch when appropriate, and post a concise verified response.
 
-## Evidence checklist
+# Campus Service Hub – Project Evidence Checklist
 
-Record the following in the final report:
+Use this checklist to keep track of the evidence you collect throughout the Campus Service Hub project. Save screenshots, command outputs, test results, and explanations as you complete each session. Click a category below to jump to its detailed checklist.
 
-- Fork URL, `git remote -v`, task ID, branch name, commit hash, and PR URL.
-- Baseline and final test results.
-- Changed files and acceptance-criteria evidence.
-- Docker build, run, endpoint, and stop evidence.
-- CI workflow jobs and passing PR checks.
-- CD/instructor-image evidence, or an explanation that student GHCR publication was not enabled.
-- Maizey prompts or faithful summaries, decisions, and independent verification.
+## Master Evidence Checklist
 
+| Category | Required Evidence |
+|---|---|
+| [1. Git & Repository Collaboration](#1-git--repository-collaboration) | Fork, clone, remotes, branches, commits, and pull requests |
+| [2. Application Development & Testing](#2-application-development--testing) | Selected task, code changes, baseline tests, and final results |
+| [3. Pull Request & Collaboration](#3-pull-request--collaboration) | PR checks, review feedback, branch updates, and merge-conflict practice |
+| [4. Docker Configuration & Testing](#4-docker-configuration--testing) | Dockerfile, .dockerignore, image build, and container testing |
+| [5. Continuous Integration (CI)](#5-continuous-integration-ci) | Workflow configuration, successful checks, and failure-and-repair evidence |
+| [6. Continuous Delivery (CD)](#6-continuous-delivery-cd) | GHCR publication, image pulling, and container verification |
+| [7. Maizey, Surveys & Final Report](#7-maizey-surveys--final-report) | AI interaction logs, surveys, project reflections, and final report |
+
+---
+
+## 1. Git & Repository Collaboration
+
+Document how you created your personal repository, managed your branches, and submitted your individual contribution.
+
+- [ ] Official starter repository URL.
+- [ ] Personal fork URL.
+- [ ] Successful repository clone.
+- [ ] `git remote -v` output showing origin and upstream.
+- [ ] Selected individual task ID and acceptance criteria.
+- [ ] Feature branch name.
+- [ ] Commit hash and commit message.
+- [ ] Evidence of pushing your branch to your fork.
+- [ ] Pull-request URL.
+
+[⬆ Back to Master Evidence Checklist](#master-evidence-checklist)
+
+---
+
+## 2. Application Development & Testing
+
+Show what task you completed, what you changed in the application, and how you verified that your changes work correctly.
+
+- [ ] Selected task and its acceptance criteria.
+- [ ] Description of the changes you made.
+- [ ] List of modified files.
+- [ ] Baseline test command and results before making changes.
+- [ ] Final test command and actual results.
+- [ ] Tests showing that the new functionality works correctly.
+- [ ] Application startup command.
+- [ ] Successful application endpoint verification.
+
+[⬆ Back to Master Evidence Checklist](#master-evidence-checklist)
+
+---
+
+## 3. Pull Request & Collaboration
+
+Document how you updated your pull request, reviewed automated checks, responded to feedback, and practiced resolving merge conflicts.
+
+- [ ] Explanation of fork vs. clone, pull vs. fetch, and push vs. pull request.
+- [ ] Explanation of local vs. remote branches and origin vs. upstream.
+- [ ] Git commands used to update and synchronize your branch.
+- [ ] Pull-request Checks tab evidence.
+- [ ] Workflow names, job names, triggering events, and check results.
+- [ ] Maizey-assisted review or troubleshooting interaction.
+- [ ] Pull-request feedback and changes made in response.
+- [ ] Updated branch history and passing checks.
+- [ ] Merge-conflict practice and resolution evidence.
+
+[⬆ Back to Master Evidence Checklist](#master-evidence-checklist)
+
+---
+
+## 4. Docker Configuration & Testing
+
+Show how you inspected the Docker configuration, built your image, ran your container, and tested the application endpoints.
+
+- [ ] Dockerfile inspection, including FROM, WORKDIR, dependency installation, COPY, EXPOSE, and CMD.
+- [ ] `.dockerignore` inspection and excluded files.
+- [ ] Docker image build command and successful output.
+- [ ] Image name and tag.
+- [ ] Docker image listing.
+- [ ] Container run command and port mapping.
+- [ ] Successful `/health` response.
+- [ ] Successful `/services` response.
+- [ ] Container logs and stop evidence.
+
+[⬆ Back to Master Evidence Checklist](#master-evidence-checklist)
+
+---
+
+## 5. Continuous Integration (CI)
+
+Explain how GitHub Actions automatically tests your application and Docker image, including an example of a failure and how you fixed it.
+
+- [ ] `.github/workflows/ci.yml` inspection.
+- [ ] Explanation of workflow triggers, jobs, runners, and steps.
+- [ ] Successful application test job.
+- [ ] Successful Docker build and smoke-test job.
+- [ ] Evidence of a failed workflow.
+- [ ] Failed job, step, and error message.
+- [ ] Explanation of how the failure was diagnosed and repaired.
+- [ ] Evidence of the successful workflow rerun.
+
+[⬆ Back to Master Evidence Checklist](#master-evidence-checklist)
+
+---
+
+## 6. Continuous Delivery (CD)
+
+Document how the application image is published to GitHub Container Registry (GHCR) and how you verified that the published image runs successfully.
+
+- [ ] `.github/workflows/cd.yml` inspection.
+- [ ] Explanation of the approved-main publication process.
+- [ ] Explanation of `GITHUB_TOKEN` authentication and `packages: write` permission.
+- [ ] Published GHCR image name or instructor image used for verification.
+- [ ] Successful Docker pull command.
+- [ ] Successful execution of the published image.
+- [ ] Successful `/health` response from the published image.
+- [ ] Explanation of how a published image can run without cloning the source repository.
+
+[⬆ Back to Master Evidence Checklist](#master-evidence-checklist)
+
+---
+
+## 7. Maizey, Surveys & Final Report
+
+Keep track of your AI interactions, required surveys, project reflections, and final submission materials.
+
+### Maizey AI Interactions
+
+- [ ] Maizey workspace URL and interaction dates.
+- [ ] Prompts and useful AI responses.
+- [ ] Suggestions accepted or rejected and reasons.
+- [ ] Independent verification of AI suggestions.
+- [ ] Maizey Interaction Log submissions.
+
+### Required Surveys
+
+- [ ] Pre-Task Survey completed before starting the project.
+- [ ] Post-Task Survey completed after finishing the project.
+- [ ] All required Interaction Logs submitted.
+
+### Final Report & Reflection
+
+- [ ] Repository and collaboration information.
+- [ ] Application contribution and testing results.
+- [ ] Docker configuration and verification evidence.
+- [ ] CI and CD workflow evidence.
+- [ ] Failure diagnosis and repair explanation.
+- [ ] Answers to all required project reflection questions.
+- [ ] AI-use statement.
+- [ ] Required screenshots and supporting evidence.
+
+[⬆ Back to Master Evidence Checklist](#master-evidence-checklist)
 Do not commit secrets, access tokens, private keys, or private personal data.
 
 ## Maizey experiment forms
