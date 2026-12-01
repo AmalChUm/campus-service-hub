@@ -33,12 +33,28 @@ def services():
     return jsonify(records)
 
 
+def find_service(service_id):
+    return next((record for record in load_services() if record["id"] == service_id), None)
+
+
+def service_not_found(service_id):
+    return jsonify({"error": "service not found", "id": service_id}), 404
+
+
 @app.get("/services/<service_id>")
 def service_by_id(service_id):
-    record = next((r for r in load_services() if r["id"] == service_id), None)
+    record = find_service(service_id)
     if record is None:
-        return jsonify({"error": "service not found", "id": service_id}), 404
+        return service_not_found(service_id)
     return jsonify(record)
+
+
+@app.get("/services/<service_id>/hours")
+def service_hours(service_id):
+    record = find_service(service_id)
+    if record is None:
+        return service_not_found(service_id)
+    return jsonify({field: record[field] for field in ("id", "name", "hours")})
 
 
 @app.get("/services/count")
