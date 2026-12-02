@@ -28,10 +28,16 @@ The repository’s Issues tab is optional. Do not wait for a shared issue or cla
 
 ```bash
 python -m venv .venv
-# Windows PowerShell: .venv\\Scripts\\Activate.ps1
-# macOS/Linux: source .venv/bin/activate
+```
+- Windows PowerShell: `.venv\Scripts\Activate.ps1`
+- Windows Git Bash: `source .venv/Scripts/activate`
+- macOS/Linux: `source .venv/bin/activate`
+
+Then run:
+
+```bash
 pip install -r requirements.txt
-pytest -q
+python -m pytest -q
 python app.py
 ```
 
@@ -52,6 +58,48 @@ curl --fail http://localhost:5000/services
 ```
 
 If Windows reports an error such as `open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified`, open Docker Desktop, wait for the engine to finish starting, and retry. The host port is the first `5000`; the container port is the second `5000`.
+
+## Endpoints
+
+The app runs on port 5000. With Docker, `-p 5000:5000` connects port 5000 on your computer (the first number) to port 5000 inside the container (the second number).
+
+These are the endpoints you can hit:
+
+- `GET /health` checks that the app is up and running
+- `GET /services` returns every campus service
+- `GET /services/<service-id>` returns one service, like `/services/library`
+
+Example `/health` response:
+
+```json
+{"status": "ok"}
+```
+
+Example service from `/services`:
+
+```json
+{
+  "category": "academic",
+  "hours": "08:00-22:00",
+  "id": "library",
+  "location": "Main Campus",
+  "name": "University Library"
+}
+```
+
+## Troubleshooting
+
+**PowerShell says "running scripts is disabled on this system"**
+Windows is blocking the activate script. Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, type `Y`, then activate again.
+
+**`pytest` isn't recognized or the command isn't found**
+This usually means the virtual environment isn't turned on or pytest isn't installed. Activate it first, then run `pip install -r requirements.txt` again.
+
+**`ModuleNotFoundError: No module named 'app'`**
+Plain `pytest` might not find `app.py` from the project folder. Run `python -m pytest -q` from the project folder instead.
+
+**`open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified`**
+This usually means Docker Desktop isn't running yet, or the engine hasn't finished starting. Open it, wait until the engine says it's running, then try again.
 
 ## Baseline delivery configuration
 
@@ -95,7 +143,7 @@ Use `--force-with-lease` only when a rebase changed the branch history. If you h
 ```bash
 git status
 git diff --stat main...HEAD
-pytest -q
+python -m pytest -q
 ```
 
 The diff must be non-empty and must implement the selected task. A branch with no commits or no changes cannot produce a comparison pull request; GitHub will report “There isn’t anything to compare.”
