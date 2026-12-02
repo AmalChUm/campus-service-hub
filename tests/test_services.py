@@ -49,3 +49,25 @@ def test_service_count(client):
     response = client.get("/services/count")
     assert response.status_code == 200
     assert response.get_json()["count"] == 5
+
+def test_service_hours_existing_service(client):
+    response = client.get("/services/library/hours")
+
+    assert response.status_code == 200
+    assert response.is_json
+    assert response.get_json() == {
+        "id": "library",
+        "name": "University Library",
+        "hours": "08:00-22:00",
+    }
+
+
+def test_service_hours_unknown_service(client):
+    response = client.get("/services/does-not-exist/hours")
+
+    assert response.status_code == 404
+    assert response.is_json
+    assert response.get_json() == {
+        "error": "service not found",
+        "id": "does-not-exist",
+    }
