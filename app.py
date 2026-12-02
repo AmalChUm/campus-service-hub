@@ -46,5 +46,13 @@ def service_count():
     return jsonify({"count": len(load_services())})
 
 
+@app.get("/services/<service_id>/hours")
+def service_hours(service_id):
+    record = next((r for r in load_services() if r["id"] == service_id), None)
+    if record is None:
+        return jsonify({"error": "service not found", "id": service_id}), 404
+    return jsonify({"id": record["id"], "name": record["name"], "hours": record["hours"]})
+
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", "5000")))
