@@ -23,13 +23,29 @@ def health():
 @app.get("/services")
 def services():
     records = load_services()
-    category = request.args.get("category")
-    search = request.args.get("search")
+
+    category = request.args.get("category", "").strip()
+    search = request.args.get("search", "").strip()
+
+    if len(category) > 100:
+        return jsonify({"error": "category must not exceed 100 characters"}), 400
+
+    if len(search) > 100:
+        return jsonify({"error": "search must not exceed 100 characters"}), 400
+
     if category:
-        records = [r for r in records if r["category"].lower() == category.lower()]
+        records = [
+            r for r in records
+            if r["category"].lower() == category.lower()
+        ]
+
     if search:
         query = search.lower()
-        records = [r for r in records if query in r["id"].lower() or query in r["name"].lower()]
+        records = [
+            r for r in records
+            if query in r["id"].lower() or query in r["name"].lower()
+        ]
+
     return jsonify(records)
 
 
