@@ -11,7 +11,18 @@ def load_services():
     with DATA_FILE.open(encoding="utf-8") as handle:
         return json.load(handle)
 
+MAX_FILTER_LENGTH = 100
 
+
+def read_filter(name):
+    value = request.args.get(name, "").strip()
+
+    if len(value) > MAX_FILTER_LENGTH:
+        return None, (jsonify({
+            "error": f"{name} must not exceed {MAX_FILTER_LENGTH} characters"
+        }), 400)
+
+    return value, None
 app = Flask(__name__)
 
 
@@ -23,13 +34,28 @@ def health():
 @app.get("/services")
 def services():
     records = load_services()
-    category = request.args.get("category")
-    search = request.args.get("search")
+
+    category, error = read_filter("category")
+    if error:
+        return error
+
+    search, error = read_filter("search")
+    if error:
+        return error
+
     if category:
-        records = [r for r in records if r["category"].lower() == category.lower()]
+        records = [
+            r for r in records
+            if r["category"].lower() == category.lower()
+        ]
+
     if search:
         query = search.lower()
-        records = [r for r in records if query in r["id"].lower() or query in r["name"].lower()]
+        records = [
+            r for r in records
+            if query in r["id"].lower() or query in r["name"].lower()
+        ]
+
     return jsonify(records)
 
 

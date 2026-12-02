@@ -125,3 +125,19 @@ Complete the forms using the same participant code throughout the experiment:
 - [Pre-Task Survey](https://docs.google.com/forms/d/e/1FAIpQLSdWZImoDXORRwDT-dKlMaPAKnalw7vpyxzE-E6gk6fK0LzEVg/viewform) — complete before starting the task.
 - [Maizey Interaction Log](https://docs.google.com/forms/d/e/1FAIpQLSdHC2RZ9aZVcVenQJxNK8N-3euyvl9_cJYb7dP0P4ktlT_qOg/viewform) — submit one entry after each meaningful Maizey interaction; multiple submissions are expected.
 - [Post-Task Survey](https://docs.google.com/forms/d/e/1FAIpQLSc3Ii1uSbJlYU-8Qqxf2FvwHPakrL0X6U5ylPeY-VjbIVaNkg/viewform) — complete after finishing the task and evidence.
+
+## API Validation Rules
+
+### Search and Category Parameters
+
+- `search` and `category` parameters  
+- Maximum length of 100 characters.
+- Whitespace-only values are treated as empty values.
+- If either parameter exceeds 100 characters, the API returns an HTTP 400 Bad Request response.
+
+Example error response for an over-limit search parameter:
+
+```json
+{
+  "error": "search must not exceed 100 characters"
+}
