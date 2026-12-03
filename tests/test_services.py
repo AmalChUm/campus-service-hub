@@ -51,16 +51,18 @@ def test_service_count(client):
     assert response.get_json()["count"] == 5
 
 def test_service_hours(client):
-    response = client.get("/services/library/hours")
+    response = client.get("/services/library/0800-2200")
     assert response.status_code == 200
-    assert "hours" in response.get_json()["hours"] == "08:00-22:00"
+    assert response.get_json()["name"] == "University Library"
+    assert response.get_json()["hours"] == "0800-2200"
 
 def test_service_hours_not_found(client):
-    response = client.get("/services/does-not-exist/hours")
+    response = client.get("/services/does-not-exist/0800-2200")
     assert response.status_code == 404
-    assert response.get_json()["error"] == "service not found"
+    assert response.get_json()["error"] == "hours not found"
 
 def test_service_hours_search(client):
-    response = client.get("/services?search=library/hours")
+    response = client.get("/services/library?search=hours")
     assert response.status_code == 200
-    assert [item["hours"] for item in response.get_json()] == ["08:00-22:00"]
+    assert [item["id"] for item in response.get_json()] == ["library"]
+    assert [item["hours"] for item in response.get_json()] == ["0800-2200"]
