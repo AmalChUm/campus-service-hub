@@ -42,6 +42,8 @@ jobs:
           exit 1
       - name: Test services endpoint
         run: curl --fail http://localhost:5000/services
+      - name: Test services hours
+        run: curl --fail http://localhost:5000/services/library/hours
       - name: Show container logs if needed
         if: always()
         run: docker logs campus-service-ci
