@@ -53,6 +53,18 @@ curl --fail http://localhost:5000/services
 
 If Windows reports an error such as `open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified`, open Docker Desktop, wait for the engine to finish starting, and retry. The host port is the first `5000`; the container port is the second `5000`.
 
+## Docker Troubleshooting
+
+### Docker Desktop / Daemon Connection Errors
+If `docker build` or `docker run` fails with:
+- `open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified` (Windows)
+- `Cannot connect to the Docker daemon...` (macOS/Linux)
+
+This means the Docker engine is not running or the CLI cannot reach it—not a bug in `app.py` or `Dockerfile`.
+1. Open **Docker Desktop** and wait until it reports the engine is running.
+2. Verify connectivity before retrying:
+   docker info
+
 ## Baseline delivery configuration
 
 The starter already contains a root-level `Dockerfile`, `.dockerignore`, and working `.github/workflows/ci.yml` and `.github/workflows/cd.yml` files. Students should inspect and explain these files. Do not recreate them merely to manufacture a commit. Select `CI-01`, `DOC-01`, or another task from the catalog if you need a delivery-focused contribution.
