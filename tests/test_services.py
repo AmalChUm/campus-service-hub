@@ -19,6 +19,7 @@ def test_services_returns_seed_data(client):
     response = client.get("/services")
     assert response.status_code == 200
     assert any(item["id"] == "library" for item in response.get_json())
+    assert any(item["hours"] == "08:00-22:00" for item in response.get_json())
 
 
 def test_service_lookup(client):
@@ -64,4 +65,5 @@ def test_service_hours_not_found(client):
 def test_service_hours_search(client):
     response = client.get("/services/library?search=hours")
     assert response.status_code == 200
+    assert [item["id"] for item in response.get_json()] == ["library"]
     assert [item["hours"] for item in response.get_json()] == ["08:00-22:00"]
