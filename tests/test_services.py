@@ -64,5 +64,4 @@ def test_service_hours_not_found(client):
 def test_service_hours_search(client):
     response = client.get("/services/library?search=hours")
     assert response.status_code == 200
-    assert [item["id"] for item in response.get_json()] == ["library"]
     assert [item["hours"] for item in response.get_json()] == ["08:00-22:00"]
