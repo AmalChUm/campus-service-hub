@@ -111,8 +111,8 @@ Record the following in the final report:
 - Fork URL, `git remote -v`, task ID, branch name, commit hash, and PR URL.
 - Baseline and final test results.
 - Changed files and acceptance-criteria evidence.
-- Docker build, run, endpoint, and stop evidence.
-- CI workflow jobs and passing PR checks.
+- Local Docker build, run, endpoint, and stop evidence.
+- CI workflow jobs and passing PR checks, including the CI Docker smoke-test result and workflow-run link.
 - CD/instructor-image evidence, or an explanation that student GHCR publication was not enabled.
 - Maizey prompts or faithful summaries, decisions, and independent verification.
 
